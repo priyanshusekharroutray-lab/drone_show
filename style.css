@@ -1,0 +1,168 @@
+/* Drone Show - Stylesheet */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #010207;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Welcome screen */
+#welcome {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+#welcome.hidden {
+  display: none;
+}
+
+#welcome h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+#welcome p {
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: #aaa;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.pill {
+  background: #fff;
+  color: #010207;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.pill:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(255,255,255,0.3);
+}
+
+.pill:active {
+  transform: scale(0.98);
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Control bar */
+#controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(10,10,18,0.45);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 42px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 20;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: auto;
+}
+
+#controls.hidden {
+  display: none;
+}
+
+#controls.faded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  padding: 0;
+}
+
+#controls button:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+
+#controls button:active {
+  transform: scale(0.95);
+}
+
+#controls button svg {
+  width: 21px;
+  height: 21px;
+  fill: #fff;
+}
+
+#controls button .hidden {
+  display: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  #controls {
+    bottom: 16px;
+    gap: 8px;
+    padding: 6px;
+  }
+  #controls button {
+    width: 38px;
+    height: 38px;
+  }
+  #controls button svg {
+    width: 19px;
+    height: 19px;
+  }
+}
